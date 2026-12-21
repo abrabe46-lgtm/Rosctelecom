@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Росктелеком Сервисы — корпоративный интернет-провайдер</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #f9f7fc;
+            color: #1e1a2e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Основные цвета: фиолетовый #6B4E8C, оранжевый #F58B4C, светлый фон #FFFFFF / #F9F7FC */
+        :root {
+            --primary-purple: #5d3f7a;
+            --primary-purple-light: #8569a3;
+            --accent-orange: #f07e3a;
+            --accent-orange-light: #ff9e5e;
+            --bg-light: #ffffff;
+            --bg-subtle: #f3eef9;
+            --text-dark: #1e1a2e;
+            --text-muted: #4d455e;
+            --shadow-sm: 0 8px 20px rgba(70, 40, 100, 0.08);
+            --shadow-md: 0 16px 32px rgba(93, 63, 122, 0.12);
+            --border-radius-card: 20px;
+            --border-radius-btn: 40px;
+        }
+
+        /* Шапка */
+        .header {
+            background-color: var(--bg-light);
+            box-shadow: 0 4px 16px rgba(93, 63, 122, 0.06);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--accent-orange-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(145deg, var(--primary-purple), #3e2a55);
+            border-radius: 12px 4px 12px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.8rem;
+            line-height: 1;
+            box-shadow: 0 6px 12px rgba(93, 63, 122, 0.2);
+        }
+
+        .logo-text {
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: var(--primary-purple);
+        }
+
+        .logo-text span {
+            color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        .burger-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+
+        .burger-btn:hover {
+            background: #f0e9f7;
+        }
+
+        .burger-line {
+            width: 28px;
+            height: 3px;
+            background-color: var(--primary-purple);
+            border-radius: 3px;
+            transition: 0.2s;
+        }
+
+        /* Боковая панель */
+        .side-panel {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 80vw;
+            height: 100vh;
+            background: var(--bg-light);
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.1);
+            transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1000;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid var(--accent-orange);
+        }
+
+        .side-panel.open {
+            right: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+            padding: 0 8px;
+            transition: color 0.2s;
+        }
+
+        .close-panel:hover {
+            color: var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            transition: background 0.2s, color 0.2s;
+            display: block;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: #f3eef9;
+            border-left-color: var(--accent-orange);
+            color: var(--primary-purple);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(2px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-orange);
+            border-radius: 4px;
+        }
+
+        /* Тарифы */
+        .tariffs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0 3rem;
+        }
+
+        .tariff-card {
+            background: var(--bg-light);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-sm);
+            padding: 1.8rem 1.5rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid rgba(93, 63, 122, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tariff-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(240, 126, 58, 0.3);
+        }
+
+        .tariff-name {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 0.3rem;
+        }
+
+        .tariff-speed {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            line-height: 1.2;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .tariff-speed small {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+
+        .tariff-features {
+            list-style: none;
+            margin: 1.5rem 0 1.8rem;
+            flex: 1;
+        }
+
+        .tariff-features li {
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .tariff-features li::before {
+            content: '✓';
+            color: var(--accent-orange);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .tariff-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 1.2rem;
+        }
+
+        .tariff-price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: var(--border-radius-btn);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 14px rgba(93, 63, 122, 0.25);
+            letter-spacing: 0.2px;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background: #4b3266;
+            box-shadow: 0 10px 18px rgba(93, 63, 122, 0.35);
+            transform: scale(1.01);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-purple);
+            color: white;
+        }
+
+        .btn-orange {
+            background: var(--accent-orange);
+            box-shadow: 0 6px 14px rgba(240, 126, 58, 0.3);
+        }
+
+        .btn-orange:hover {
+            background: #e06d2a;
+        }
+
+        /* Панель сервисов */
+        .services-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0 3rem;
+            background: var(--bg-light);
+            border-radius: 28px;
+            padding: 2rem 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(93, 63, 122, 0.06);
+        }
+
+        .service-item {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-container {
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: #e9e0f2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 0.8rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-purple), var(--accent-orange));
+            border-radius: 20px;
+            transition: width 0.15s linear;
+        }
+
+        .progress-status {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            min-height: 1.8rem;
+        }
+
+        .status-success {
+            color: var(--primary-purple);
+            font-weight: 600;
+            background: #eae3f5;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        /* Форма мастера (встроенная) */
+        .master-form-inline {
+            background: #f9f6fe;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-top: 0.5rem;
+            border: 1px solid #e2d8ee;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            margin-bottom: 0.3rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 40px;
+            border: 1.5px solid #d9cee8;
+            background: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .btn-submit {
+            background: var(--accent-orange);
+            width: 100%;
+            margin-top: 0.5rem;
+            box-shadow: 0 6px 14px rgba(240, 126, 58, 0.3);
+        }
+
+        .ticket-number {
+            margin-top: 1rem;
+            background: #eae3f5;
+            padding: 0.9rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--primary-purple);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Telegram баннер */
+        .telegram-banner {
+            background: linear-gradient(135deg, #f3eef9 0%, #ffffff 100%);
+            border-radius: 30px;
+            padding: 2rem 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 8px solid var(--accent-orange);
+            margin: 2rem 0 3rem;
+        }
+
+        .telegram-info h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            margin-bottom: 0.3rem;
+        }
+
+        .telegram-info p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .telegram-link {
+            background: var(--primary-purple);
+            color: white;
+            text-decoration: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            box-shadow: 0 8px 18px rgba(93, 63, 122, 0.3);
+        }
+
+        .telegram-link:hover {
+            background: #4b3266;
+        }
+
+        /* Модальное окно */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 26, 46, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-light);
+            max-width: 460px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 2rem 2rem 2rem;
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border-top: 6px solid var(--accent-orange);
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: 1.05rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-actions .btn {
+            padding: 0.8rem 1.8rem;
+            flex: 1;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .tariffs-grid {
+                gap: 1.2rem;
+            }
+
+            .services-panel {
+                padding: 1.5rem;
+            }
+
+            .telegram-banner {
+                padding: 1.8rem 1.5rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .tariff-name {
+                font-size: 1.4rem;
+            }
+
+            .tariff-speed {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e2d8ee;
+            font-size: 0.9rem;
+            background: var(--bg-light);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-orange {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-area">
+        <div class="logo-icon">Р</div>
+        <div class="logo-text">Росктелеком <span>Сервисы</span></div>
+    </div>
+    <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+    </button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="side-panel" id="sidePanel">
+    <div class="panel-header">
+        <span class="panel-title">Меню</span>
+        <button class="close-panel" id="closePanelBtn">&times;</button>
+    </div>
+    <nav class="nav-links">
+        <a href="#tariffs" id="navTariffs">Тарифы</a>
+        <a href="#services" id="navServices">Ускорение</a>
+        <a href="#masterForm" id="navMaster">Вызов мастера</a>
+        <a href="#telegram" id="navTelegram">Telegram-канал</a>
+    </nav>
+</aside>
+
+<main class="container">
+    <!-- Блок тарифов -->
+    <section id="tariffs">
+        <h2 class="section-title">Линейка тарифов</h2>
+        <div class="tariffs-grid">
+            <div class="tariff-card">
+                <div class="tariff-name">Базовый 100</div>
+                <div class="tariff-speed">100 <small>Мбит/с</small></div>
+                <ul class="tariff-features">
+                    <li>Стабильный пинг 12 мс</li>
+                    <li>Поддержка IPv6</li>
+                    <li>Wi-Fi роутер включён</li>
+                </ul>
+                <div class="tariff-price">450 <small>₽/мес</small></div>
+                <button class="btn tariff-select" data-tariff="Базовый 100">Выбрать тариф</button>
+            </div>
+            <div class="tariff-card">
+                <div class="tariff-name">Оптимальный 300</div>
+                <div class="tariff-speed">300 <small>Мбит/с</small></div>
+                <ul class="tariff-features">
+                    <li>Стабильный пинг 8 мс</li>
+                    <li>Поддержка IPv6</li>
+                    <li>Wi-Fi 6 роутер включён</li>
+                </ul>
+                <div class="tariff-price">750 <small>₽/мес</small></div>
+                <button class="btn tariff-select" data-tariff="Оптимальный 300">Выбрать тариф</button>
+            </div>
+            <div class="tariff-card">
+                <div class="tariff-name">Максимальный 800</div>
+                <div class="tariff-speed">800 <small>Мбит/с</small></div>
+                <ul class="tariff-features">
+                    <li>Стабильный пинг 4 мс</li>
+                    <li>Поддержка IPv6</li>
+                    <li>Wi-Fi 6E роутер включён</li>
+                </ul>
+                <div class="tariff-price">1250 <small>₽/мес</small></div>
+                <button class="btn tariff-select" data-tariff="Максимальный 800">Выбрать тариф</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивная панель сервисов -->
+    <section id="services">
+        <h2 class="section-title">Сервисные инструменты</h2>
+        <div class="services-panel">
+            <!-- Ускорение интернета -->
+            <div class="service-item">
+                <div class="service-title">
+                    <span>⚡</span> Ускорить интернет
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Оптимизация маршрутизации и DNS для снижения задержек.</p>
+                <button class="btn btn-orange" id="accelerateBtn">Запустить оптимизацию</button>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-status" id="progressStatus">Готов к запуску</div>
+                    <div id="successMessage" class="status-success hidden">Параметры соединения оптимизированы</div>
+                </div>
+            </div>
+
+            <!-- Вызов мастера (встроенная форма) -->
+            <div class="service-item" id="masterForm">
+                <div class="service-title">
+                    <span>🔧</span> Вызвать мастера
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Оставьте заявку — мастер свяжется с вами.</p>
+                <form id="masterFormElement" class="master-form-inline">
+                    <div class="form-group">
+                        <label for="problemType">Тип проблемы</label>
+                        <select id="problemType" class="form-control" required>
+                            <option value="" disabled selected>Выберите тип</option>
+                            <option value="Нет соединения">Нет соединения</option>
+                            <option value="Низкая скорость">Низкая скорость</option>
+                            <option value="Обрыв связи">Обрыв связи</option>
+                            <option value="Настройка роутера">Настройка роутера</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="visitTime">Удобное время</label>
+                        <select id="visitTime" class="form-control" required>
+                            <option value="" disabled selected>Выберите время</option>
+                            <option value="09:00–12:00">09:00–12:00</option>
+                            <option value="12:00–15:00">12:00–15:00</option>
+                            <option value="15:00–18:00">15:00–18:00</option>
+                            <option value="18:00–21:00">18:00–21:00</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Отправить заявку</button>
+                </form>
+                <div id="ticketDisplay" class="ticket-number hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Telegram баннер -->
+    <section id="telegram">
+        <div class="telegram-banner">
+            <div class="telegram-info">
+                <h3>📡 Telegram-канал</h3>
+                <p>Оперативные новости, акции и техническая поддержка в официальном канале <span class="text-orange">@Mysummercar</span></p>
+            </div>
+            <a href="https://t.me/Mysummercar" target="_blank" rel="noopener noreferrer" class="telegram-link">
+                <span>✈️</span> Перейти в Telegram
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2025 Росктелеком Сервисы — вымышленный интернет-провайдер. Все совпадения случайны.</p>
+</footer>
+
+<!-- Модальное окно подтверждения тарифа -->
+<div class="modal" id="tariffModal">
+    <div class="modal-content">
+        <h3 id="modalTariffName">Тариф</h3>
+        <p>Вы подтверждаете выбор тарифа?<br>Наш менеджер свяжется с вами для уточнения деталей.</p>
+        <div class="modal-actions">
+            <button class="btn btn-outline" id="modalCancelBtn">Отмена</button>
+            <button class="btn" id="modalConfirmBtn">Подтвердить</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        'use strict';
+
+        // ---------- Боковая панель ----------
+        const burgerBtn = document.getElementById('burgerBtn');
+        const sidePanel = document.getElementById('sidePanel');
+        const closePanelBtn = document.getElementById('closePanelBtn');
+        const overlay = document.getElementById('overlay');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        function openPanel() {
+            sidePanel.classList.add('open');
+            overlay.classList.add('active');
+        }
+
+        function closePanel() {
+            sidePanel.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        burgerBtn.addEventListener('click', openPanel);
+        closePanelBtn.addEventListener('click', closePanel);
+        overlay.addEventListener('click', closePanel);
+
+        // Закрытие панели при клике на ссылку и плавный переход
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                closePanel();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && sidePanel.classList.contains('open')) {
+                closePanel();
+            }
+        });
+
+        // ---------- Модальное окно выбора тарифа ----------
+        const modal = document.getElementById('tariffModal');
+        const modalTariffName = document.getElementById('modalTariffName');
+        const modalCancelBtn = document.getElementById('modalCancelBtn');
+        const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+        let currentTariff = '';
+
+        const tariffButtons = document.querySelectorAll('.tariff-select');
+
+        tariffButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentTariff = this.getAttribute('data-tariff');
+                modalTariffName.textContent = 'Тариф «' + currentTariff + '»';
+                modal.classList.add('active');
+            });
+        });
+
+        modalCancelBtn.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+
+        modalConfirmBtn.addEventListener('click', function() {
+            modal.classList.remove('active');
+            alert('Тариф «' + currentTariff + '» успешно выбран. Менеджер свяжется с вами.');
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // ---------- Ускорение интернета (прогресс-бар) ----------
+        const accelerateBtn = document.getElementById('accelerateBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressStatus = document.getElementById('progressStatus');
+        const successMessage = document.getElementById('successMessage');
+
+        let progressInterval = null;
+        let progress = 0;
+        let isAccelerating = false;
+
+        const stages = [
+            { percent: 0, text: 'Запуск диагностики...' },
+            { percent: 15, text: 'Проверка задержки до узла...' },
+            { percent: 35, text: 'Анализ маршрутизации...' },
+            { percent: 55, text: 'Смена DNS на 1.1.1.1...' },
+            { percent: 75, text: 'Оптимизация таблицы маршрутов...' },
+            { percent: 90, text: 'Финальная проверка...' },
+            { percent: 100, text: 'Оптимизация завершена' }
+        ];
+
+        function resetAcceleration() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
+            }
+            progress = 0;
+            progressFill.style.width = '0%';
+            progressStatus.textContent = 'Готов к запуску';
+            successMessage.classList.add('hidden');
+            isAccelerating = false;
+            accelerateBtn.disabled = false;
+            accelerateBtn.textContent = 'Запустить оптимизацию';
+        }
+
+        function updateProgress() {
+            if (progress >= 100) {
+                progressFill.style.width = '100%';
+                progressStatus.textContent = stages[stages.length - 1].text;
+                successMessage.classList.remove('hidden');
+                isAccelerating = false;
+                accelerateBtn.disabled = false;
+                accelerateBtn.textContent = 'Запустить оптимизацию';
+                if (progressInterval) {
+                    clearInterval(progressInterval);
+                    progressInterval = null;
+                }
+                return;
+            }
+
+            progress += 1;
+            if (progress > 100) progress = 100;
+
+            // Обновляем текст в зависимости от прогресса
+            let currentStage = stages[0];
+            for (let i = stages.length - 1; i >= 0; i--) {
+                if (progress >= stages[i].percent) {
+                    currentStage = stages[i];
+                    break;
+                }
+            }
+            progressStatus.textContent = currentStage.text;
+            progressFill.style.width = progress + '%';
+        }
+
+        accelerateBtn.addEventListener('click', function() {
+            if (isAccelerating) return;
+
+            // Сброс, если уже был завершён
+            if (progress >= 100) {
+                resetAcceleration();
+            }
+
+            // Если прогресс не 0 и не 100 — сброс
+            if (progress > 0 && progress < 100) {
+                resetAcceleration();
+            }
+
+            isAccelerating = true;
+            accelerateBtn.disabled = true;
+            accelerateBtn.textContent = 'Оптимизация...';
+            successMessage.classList.add('hidden');
+
+            progress = 0;
+            progressFill.style.width = '0%';
+            progressStatus.textContent = stages[0].text;
+
+            // Ускоренный шаг: каждые 60 мс +1% (1.5-2 секунды до 100)
+            progressInterval = setInterval(updateProgress, 60);
+        });
+
+        // ---------- Форма вызова мастера ----------
+        const masterFormElement = document.getElementById('masterFormElement');
+        const ticketDisplay = document.getElementById('ticketDisplay');
+
+        masterFormElement.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const problemType = document.getElementById('problemType').value;
+            const visitTime = document.getElementById('visitTime').value;
+
+            if (!problemType || !visitTime) {
+                alert('Пожалуйста, заполните все поля формы.');
+                return;
+            }
+
+            // Генерация номера заявки
+            const randomNum = Math.floor(100000 + Math.random() * 900000);
+            const ticketNumber = 'РКТ-' + randomNum;
+
+            ticketDisplay.textContent = 'Заявка ' + ticketNumber + ' принята. Мастер прибудет в выбранное время.';
+            ticketDisplay.classList.remove('hidden');
+
+            // Очистка формы (опционально)
+            masterFormElement.reset();
+
+            // Скрыть сообщение через 8 секунд (необязательно)
+            setTimeout(function() {
+                ticketDisplay.classList.add('hidden');
+            }, 10000);
+        });
+
+        // Плавный скролл для ссылок в панели (уже реализован выше)
+        // Дополнительно: кнопка "Вызов мастера" в панели скроллит к форме
+        // Всё готово
+    })();
+</script>
+</body>
+</html>
